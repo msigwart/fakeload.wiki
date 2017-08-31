@@ -1,6 +1,4 @@
-The FakeLoad library can be used to generate 'fake' system loads in your applications or tests. This wiki hopefully provides you with some more thorough and extensive information on how it can be used. For further information check out the [Javadocs](https://msigwart.github.io/fakeload/releases/0.1.0/javadoc/).
-
-*This wiki is a work in progress, parts of it may not be complete*
+The FakeLoad library can be used to generate 'fake' system loads in your applications or tests. This guide hopefully provides you with some more thorough and extensive information on how it can be used. For further information check out the [javadocs](https://msigwart.github.io/fakeload/releases/0.1.0/javadoc/).
 
 # FakeLoad Creation
 The most important concept of the library is a `FakeLoad`. Within a `FakeLoad` object you specify the kind of system load you want to simulate. So far, three kinds of system load are supported:
