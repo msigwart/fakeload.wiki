@@ -1,13 +1,13 @@
 # User Guide
 The FakeLoad library can be used to generate 'fake' system loads in your applications or tests. This wiki hopefully provides you with some more thorough and extensive information on how it can be used.
 
-dog | bird | cat
-----|------|----
-foo | foo  | foo
-bar | bar  | bar
-baz | baz  | baz
-
 *This wiki is a work in progress, parts of it may not be complete*
+
+| A | B |
+|---|---|
+| C | D |
+| E | F |
+| G | H |
 
 ## FakeLoad Creation
 The most important concept of the library is a `FakeLoad`. Within a `FakeLoad` object you specify the kind of system load you want to simulate. So far, three kinds of system load are supported:
