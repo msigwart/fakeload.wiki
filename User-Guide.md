@@ -71,6 +71,23 @@ executor.execute(fakeload);
 ```
 **Important:** Using the factory method is the preferred way to get an instance of the DefaultFakeLoadExecutor, as it takes care of setting up the simulation infrastructure in the background. Especially when you intend on executing FakeLoad objects concurrently from different threads, you should use the factory method for creating executor instances. FakeLoadExecutor instances created with the factory actually share the simulation infrastructure thus enabling correct concurrent execution of FakeLoads. If you do want to wire up DefaultFakeLoadExecutor instances by hand, be sure to use the same simulation infrastructure for all executors.
 
+## Disk I/O
+Disk I/O is simulated by reading/writing a specific amount of data from/to file. The `DefaultFakeLoadExecutor` uses files called *input.tmp* and *output.tmp* for disk input and output, respectively. These files need to be located in the temporary directory as indicated by system property **java.io.tmpdir**. This directory is typically "/tmp", or "/var/tmp" on Unix-like platforms. On Microsoft Windows systems the java.io.tmpdir property is typically "C:\\WINNT\\TEMP". You can set the property with `-Djava.io.tmpdir=/<tmpdirectory>`.
+
+**To reliably simulate disk input, the *input.tmp* file should be at least twice as big as the available memory on your machine in order to prevent caching.** If you have a 16GB RAM the file should be at least 32GB big. Such a file could be created using the utility `dd` on Unix-like platforms, for example like this:
+
+```bash
+time sh -c "dd if=/dev/zero of=[PATH_TO_TMP_DIR]/input.tmp bs=[BLOCK_SIZE]k count=[LOOPS] && sync"
+```
+Below command will produce a 32GB file in /tmp/input.tmp:
+```bash
+time sh -c "dd if=/dev/zero of=/tmp/input.tmp bs=4k count=8388608 && sync"
+8388608+0 records in
+8388608+0 records out
+34359738368 bytes transferred in 76.140237 secs (451269128 bytes/sec)
+```
+Command `time` is used to benchmark the write operation.
+
 ## Simulation Infrastructure
 The DefaultFakeLoadExecutor consists of a `FakeLoadScheduler` and a `SimulationInfrastructure` instance. The scheduler is responsible for correctly scheduling system load instructions of a FakeLoad object for execution on the simulation infrastructure. The simulation infrastructure itself consists of multiple threads each responsible for a certain aspect of system load simulation. More information on how system load is actually generated can be found [here](https://github.com/msigwart/fakeload/wiki/Simulating-System-Load).
 
