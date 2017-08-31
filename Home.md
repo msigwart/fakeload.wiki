@@ -28,7 +28,7 @@ A `FakeLoad` offers multiple ways to specify the kind of system load you want to
 
 The following methods can be used to specify system load:
 | Signature                         | Description |
-|-----------------------------------|-------------|
+| --------------------------------- | ----------- |
 | `lasting(long, TimeUnit)`         | Specifies the duration of system load generation. |
 | `repeat(int)`                     | Specifies how many times the `FakeLoad` is repeated during execution. |
 | `withCpu(int)`                    | Sets the CPU load in percent. Can be anywhere from 0 to 100%. |
