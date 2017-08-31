@@ -1,5 +1,5 @@
 # User Guide
-The FakeLoad library can be used to generate 'fake' system loads in your applications or tests. This wiki hopefully provides you with some more thorough and extensive information on how it can be used.
+The FakeLoad library can be used to generate 'fake' system loads in your applications or tests. This wiki hopefully provides you with some more thorough and extensive information on how it can be used. For further information check out the [Javadocs](https://msigwart.github.io/fakeload/releases/0.1.0/javadoc/).
 
 *This wiki is a work in progress, parts of it may not be complete*
 
@@ -64,4 +64,16 @@ FakeLoad fakeload = FakeLoads.create()
 ```
 
 ## FakeLoad Execution
-### Customization
+After we have created a `FakeLoad` object, we want to execute it. FakeLoads are executed with an executor class of type 
+`FakeLoadExecutor`. The executor is responsible for how the system load specified within a FakeLoad object is actually simulated. A factory class `FakeLoadExecutors` is available to offer convenience methods for creating executors. So far only one kind of executor exists, the `DefaultFakeLoadExecutor`. This is how you would execute an existing FakeLoad object:
+```java
+FakeLoad fakeload = FakeLoads.create().lasting(10, TimeUnit.SECONDS).withCpu(...
+
+FakeLoadExecutor executor = FakeLoadExecutors.newDefaultExecutor();
+executor.execute(fakeload);
+```
+**Important:** Using the factory method is the preferred way to get an instance of the DefaultFakeLoadExecutor, as it takes care of setting up the simulation infrastructure in the background. Especially when you intend on executing FakeLoad objects concurrently from different threads, you should use the factory method for creating executor instances. FakeLoadExecutor instances created with the factory actually share the simulation infrastructure thus enabling correct concurrent execution of FakeLoads. If you do want to wire up DefaultFakeLoadExecutor instances by hand, be sure to use the same simulation infrastructure for all executors.
+
+
+## Customization
+All classes regarding the execution of FakeLoad objects have been designed with extensibility in mind. The interfaces `FakeLoadExecutor`, `FakeLoadScheduler`, `SimulationInfrastructure` and `LoadSimulator` can all be implemented by subclasses to create custom types. For more information consult the [javadocs](https://msigwart.github.io/fakeload/releases/0.1.0/javadoc/).
