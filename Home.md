@@ -33,6 +33,7 @@ A `FakeLoad` offers multiple ways to specify the kind of system load you want to
 `FakeLoad`s are *immutable*. Therefore each setter method returns a new `FakeLoad` object. Keep this in mind while implementing. 
 
 The following methods can be used to specify system load:
+
 Signature | Description
 --------- | -----------
 `lasting(long, TimeUnit)`         | Specifies the duration of system load generation.
