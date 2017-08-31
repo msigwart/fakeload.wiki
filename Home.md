@@ -5,9 +5,9 @@ The FakeLoad library can be used to generate 'fake' system loads in your applica
 
 ## FakeLoad Creation
 The most important concept of the library is a `FakeLoad`. Within a `FakeLoad` object you specify the kind of system load you want to simulate. So far, three kinds of system load are supported:
-* CPU
-* Memory
-* Disk IO
+* **CPU**
+* **Memory**
+* **Disk I/O**
 
 You can create FakeLoads in two different ways. One way is to use factory class `FakeLoads`, the other is to use the builder class `FakeLoadBuilder`.
 
