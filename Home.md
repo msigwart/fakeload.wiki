@@ -1,6 +1,12 @@
 # User Guide
 The FakeLoad library can be used to generate 'fake' system loads in your applications or tests. This wiki hopefully provides you with some more thorough and extensive information on how it can be used.
 
+dog | bird | cat
+----|------|----
+foo | foo  | foo
+bar | bar  | bar
+baz | baz  | baz
+
 *This wiki is a work in progress, parts of it may not be complete*
 
 ## FakeLoad Creation
@@ -27,16 +33,16 @@ A `FakeLoad` offers multiple ways to specify the kind of system load you want to
 `FakeLoad`s are *immutable*. Therefore each setter method returns a new `FakeLoad` object. Keep this in mind while implementing. 
 
 The following methods can be used to specify system load:
-| Signature                         | Description |
-| --------------------------------- | ----------- |
-| `lasting(long, TimeUnit)`         | Specifies the duration of system load generation. |
-| `repeat(int)`                     | Specifies how many times the `FakeLoad` is repeated during execution. |
-| `withCpu(int)`                    | Sets the CPU load in percent. Can be anywhere from 0 to 100%. |
-| `withMemory(long, MemoryUnit)`    | Sets the amount of memory that is to simulated. Enum `MemoryUnit` determines whether to simulate bytes, kilobytes, megabytes or gigabytes. |
-| `withDiskInput(long, MemoryUnit)` | Sets the amount of disk input to be simulated. Disk input is specified as amount per second. Enum `MemoryUnit` determines the unit of the amount, e.g. bytes, kilobytes, megabytes or gigabytes. | 
-| `withDiskOutput(long, MemoryUnit)`| Sets the amount of disk output to be simulated. Disk output is specified as amount per second. Enum `MemoryUnit` determines the unit of the amount, e.g. bytes, kilobytes, megabytes or gigabytes. |
-| `addLoad(FakeLoad)`               | Adds the specified `FakeLoad` object as a "child" to the `FakeLoad` object on which the method is called. |
-| `addLoads(Collection<FakeLoad>`   | Adds all `FakeLoad`s within the specified collection as "children" to the `FakeLoad` object on which the method is called. |
+Signature | Description
+--------- | -----------
+`lasting(long, TimeUnit)`         | Specifies the duration of system load generation.
+`repeat(int)`                     | Specifies how many times the `FakeLoad` is repeated during execution.
+`withCpu(int)`                    | Sets the CPU load in percent. Can be anywhere from 0 to 100%.
+`withMemory(long, MemoryUnit)`    | Sets the amount of memory that is to simulated. Enum `MemoryUnit` determines whether to simulate bytes, kilobytes, megabytes or gigabytes.
+`withDiskInput(long, MemoryUnit)` | Sets the amount of disk input to be simulated. Disk input is specified as amount per second. Enum `MemoryUnit` determines the unit of the amount, e.g. bytes, kilobytes, megabytes or gigabytes. 
+`withDiskOutput(long, MemoryUnit)`| Sets the amount of disk output to be simulated. Disk output is specified as amount per second. Enum `MemoryUnit` determines the unit of the amount, e.g. bytes, kilobytes, megabytes or gigabytes.
+`addLoad(FakeLoad)`               | Adds the specified `FakeLoad` object as a "child" to the `FakeLoad` object on which the method is called.
+`addLoads(Collection<FakeLoad>`   | Adds all `FakeLoad`s within the specified collection as "children" to the `FakeLoad` object on which the method is called.
 
 As each of these methods also returns a `FakeLoad` object, you can simply chain methods together during creation. For instance, creating a `FakeLoad` that will simulate a CPU of 50%, a disk input of 20 MB/s and a disk output of 10 kB/s that will be executed all for a length of 10 seconds, you would type the following:
 ```java
