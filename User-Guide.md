@@ -1,4 +1,4 @@
-The FakeLoad library can be used to generate 'fake' system loads in your applications or tests. This guide hopefully provides you with some more thorough and extensive information on how it can be used. For further information check out the [javadocs](https://msigwart.github.io/fakeload/releases/0.1.0/javadoc/).
+The FakeLoad library can be used to generate 'fake' system loads in your applications or tests. This guide hopefully provides you with some more thorough and extensive information on how it can be used. For further information check out the [javadocs](http://www.javadoc.io/doc/com.martensigwart/fakeload).
 
 # FakeLoad Creation
 The most important concept of the library is a `FakeLoad`. Within a `FakeLoad` object you specify the kind of system load you want to simulate. So far, three kinds of system load are supported:
@@ -92,4 +92,4 @@ Command `time` is used to benchmark the write operation.
 The DefaultFakeLoadExecutor consists of a `FakeLoadScheduler` and a `SimulationInfrastructure` instance. The scheduler is responsible for correctly scheduling system load instructions of a FakeLoad object for execution on the simulation infrastructure. The simulation infrastructure itself consists of multiple threads each responsible for a certain aspect of system load simulation. More information on how system load is actually generated can be found [here](https://github.com/msigwart/fakeload/wiki/Simulating-System-Load).
 
 # Customization
-All classes regarding the execution of FakeLoad objects have been designed with extensibility in mind. The interfaces `FakeLoadExecutor`, `FakeLoadScheduler`, `SimulationInfrastructure` and `LoadSimulator` can all be implemented by subclasses to create custom types. For more information consult the [javadocs](https://msigwart.github.io/fakeload/releases/0.1.0/javadoc/).
+All classes regarding the execution of FakeLoad objects have been designed with extensibility in mind. The interfaces `FakeLoadExecutor`, `FakeLoadScheduler`, `SimulationInfrastructure` and `LoadSimulator` can all be implemented by subclasses to create custom types. For more information consult the [javadocs](http://www.javadoc.io/doc/com.martensigwart/fakeload).
