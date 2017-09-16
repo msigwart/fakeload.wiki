@@ -1,4 +1,3 @@
-# Frequently Asked Question
 ## I'm getting a FileNotFoundException when trying to simulate Disk Input. What do I need to do?
 The FakeLoad library simulates disk input by reading bytes from a file. This file needs to be called input.tmp and needs to reside in the temporary directory as defined by Java system property `"java.io.tmpdir"`. This directory is typically "/tmp", or "/var/tmp" on Unix-like platforms. On Microsoft Windows systems the java.io.tmpdir property is typically "C:\WINNT\TEMP". You can set the property when starting the JVM with -Djava.io.tmpdir=/<tmpdirectory>.
 
