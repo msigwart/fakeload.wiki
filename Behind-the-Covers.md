@@ -1,2 +1,1 @@
-This page explains how the system load generation of the FakeLoad library works.
-TODO
+The technical report describing the motivation, architecture, and evaluation of FakeLoad in more depth can be found [here](https://www.researchgate.net/profile/Michael_Borkowski/publication/328940284_FakeLoad_An_Open-Source_Load_Generator/links/5bec4b1c299bf1124fd1fb42/FakeLoad-An-Open-Source-Load-Generator.pdf).
