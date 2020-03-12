@@ -1,4 +1,8 @@
+* [CPU load simulation does not work in Docker](https://github.com/msigwart/fakeload/wiki/FAQ#cpu-load-simulation-does-not-work-in-docker)
 * [I'm getting a FileNotFoundException when trying to simulate Disk Input. What do I need to do?](https://github.com/msigwart/fakeload/wiki/FAQ#im-getting-a-filenotfoundexception-when-trying-to-simulate-disk-input-what-do-i-need-to-do)
+
+## CPU load simulation does not work in Docker
+In versions <= 0.4.0, the CPU load simulation does not work correctly if FakeLoad is executed in a containerized environment (e.g., Docker). This issue was [resolved](https://bugs.openjdk.java.net/browse/JDK-8228428) in Java 14. Thus, if you plan to use FakeLoad in containerized environment, you should use versions >= 0.5.0 and Java 14.
 
 ## I'm getting a FileNotFoundException when trying to simulate Disk Input. What do I need to do?
 The FakeLoad library simulates disk input by reading bytes from a file. This file needs to be called input.tmp and needs to reside in the temporary directory as defined by Java system property `"java.io.tmpdir"`. This directory is typically "/tmp", or "/var/tmp" on Unix-like platforms. On Microsoft Windows systems the java.io.tmpdir property is typically "C:\WINNT\TEMP". You can set the property when starting the JVM with -Djava.io.tmpdir=/<tmpdirectory>.
